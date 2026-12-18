@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b50">
+  <title>BankAssist AI — Banking Help</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">B</div>
+        <div><strong>BankAssist</strong><span>AI banking support</span></div>
+      </div>
+      <button class="new-chat" id="newChatBtn">＋ <span>New conversation</span></button>
+      <div class="side-label">YOUR SPACE</div>
+      <button class="side-link active">◉ <span>AI Assistant</span></button>
+      <button class="side-link" id="uploadSideBtn">⇧ <span>Upload documents</span></button>
+      <div class="side-label history-label">RECENT CHATS</div>
+      <div id="historyList" class="history-list"><p class="muted small">Your recent chats appear here.</p></div>
+      <div class="sidebar-bottom">
+        <div class="secure-note"><span class="secure-dot"></span><div><b>Privacy first</b><small>Never share PINs or OTPs.</small></div></div>
+        <div class="demo-tag">DEMO KNOWLEDGE BASE</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div><span class="eyebrow">BANKING INFORMATION ASSISTANT</span><h1>How can I help today?</h1></div>
+        <div class="status-pill"><span></span> Online</div>
+      </header>
+
+      <section class="chat-area">
+        <div class="welcome" id="welcome">
+          <div class="hero-icon">✦</div>
+          <h2>Welcome to BankAssist AI</h2>
+          <p>Ask questions about banking services, payments, loans, cards, and more. I’ll look for answers in the available banking documents.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-question="What documents are generally needed for KYC?"><span>▤</span><b>KYC requirements</b><small>Learn about identity verification</small></button>
+            <button class="suggestion" data-question="What is the difference between NEFT, RTGS, and IMPS?"><span>⇄</span><b>Money transfers</b><small>Compare common transfer methods</small></button>
+            <button class="suggestion" data-question="What is a fixed deposit?"><span>◷</span><b>Fixed deposits</b><small>Understand how FDs work</small></button>
+            <button class="suggestion" data-question="What should I do if my debit card is lost?"><span>▣</span><b>Lost debit card</b><small>Find safe next steps</small></button>
+          </div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+      </section>
+
+      <section class="composer-wrap">
+        <div class="upload-status" id="uploadStatus" role="status"></div>
+        <form id="chatForm" class="composer">
+          <input id="questionInput" type="text" maxlength="1500" placeholder="Ask a banking question..." autocomplete="off" aria-label="Your question">
+          <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message">↑</button>
+        </form>
+        <div class="composer-tools">
+          <button id="uploadBtn" class="tool-btn">＋ Upload PDF or TXT</button>
+          <input type="file" id="fileInput" accept=".pdf,.txt,application/pdf,text/plain" hidden>
+          <span>Answers are based on uploaded documents and may be incomplete.</span>
+        </div>
+        <p class="disclaimer">BankAssist AI provides general information only. It is not a bank and cannot access accounts or perform transactions. Verify important information with your bank.</p>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
